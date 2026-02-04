@@ -1,35 +1,35 @@
 diff --git a/libs.json b/libs.json
-index c61bc0d..d55e605 100644
+index 5d63db1..997ef98 100644
 --- a/libs.json
 +++ b/libs.json
-@@ -97,6 +97,16 @@
-         "obj_name": "libcurl-impersonate.a",
-         "arch": "aarch64"
+@@ -110,6 +110,17 @@
+         "so_name": "libcurl-impersonate.so",
+         "so_arch": "aarch64"
      },
 +    {
 +        "system": "Linux",
 +        "machine": "loongarch64",
 +        "pointer_size": 64,
++        "libdir": "",
 +        "sysname": "linux",
 +        "link_type": "static",
 +        "libc": "gnu",
-+        "obj_name": "libcurl-impersonate.a",
-+        "arch": "loongarch64"
++        "so_name": "libcurl-impersonate.so",
++        "so_arch": "loongarch64"
 +    },
      {
          "system": "Linux",
-         "machine": "riscv64",
+         "machine": "armv6l",
 diff --git a/scripts/build.py b/scripts/build.py
-index 56b43b4..7d6719f 100644
+index f40a6f0..caa82d5 100644
 --- a/scripts/build.py
 +++ b/scripts/build.py
-@@ -80,7 +80,7 @@ def download_libcurl():
+@@ -61,7 +61,7 @@ def download_libcurl():
      sysname = "linux-" + arch["libc"] if arch["system"] == "Linux" else arch["sysname"]
  
      url = (
 -        f"https://github.com/lexiforest/curl-impersonate/releases/download/"
 +        f"https://github.com/Loongson-Cloud-Community/curl-impersonate/releases/download/"
          f"v{__version__}/libcurl-impersonate-v{__version__}"
-         f".{arch['arch']}-{sysname}.tar.gz"
+         f".{arch['so_arch']}-{sysname}.tar.gz"
      )
-
